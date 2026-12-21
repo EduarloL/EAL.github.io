@@ -675,6 +675,110 @@
         </div>
     </section>
 
+    <!-- SECTION: VIDEOS DE SALUD -->
+    <style>
+    .vd{background:#002157;color:#fff;padding:64px 0;position:relative;overflow:hidden}
+    .vd::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 400px at 85% -10%,rgba(198,163,83,.18),transparent 60%);pointer-events:none}
+    .vd-wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative}
+    .vd-kick{color:#C6A353;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .vd-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.15;margin:0 0 28px}
+    .vd-title em{color:#C6A353}
+    .vd-sub{color:#cbd5e1;max-width:640px;font-size:16px;line-height:1.6;margin-bottom:30px}
+    .vd-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+    .vd-grid.one{grid-template-columns:minmax(0,960px);justify-content:center}
+    .vd-player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0b2a63;box-shadow:0 25px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+    .vd-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .vd-cover{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0b2a63 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+    .vd-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,33,87,.05),rgba(0,33,87,.65))}
+    .vd-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b2a63,#123a80 60%,#1d4ea3);color:rgba(255,255,255,.18);font-size:90px}
+    .vd-play{position:relative;z-index:2;width:84px;height:84px;border-radius:50%;background:#C6A353;color:#002157;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 0 12px rgba(198,163,83,.25);transition:transform .2s}
+    .vd-cover:hover .vd-play{transform:scale(1.08)}
+    .vd-cap{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;text-align:left;color:#fff;font-weight:800;font-size:clamp(16px,1.8vw,22px);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+    .vd-list{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow-y:auto;padding-right:4px}
+    .vd-list::-webkit-scrollbar{width:6px}.vd-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:6px}
+    .vd-item{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px;color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+    .vd-item:hover{background:rgba(255,255,255,.12)}
+    .vd-item.on{background:rgba(198,163,83,.16);border-color:#C6A353}
+    .vd-th{position:relative;flex:0 0 120px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#0b2a63,#1d4ea3) center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+    .vd-th i{color:#fff;font-size:16px;width:34px;height:34px;border-radius:50%;background:rgba(0,33,87,.65);display:flex;align-items:center;justify-content:center}
+    .vd-th small{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}
+    .vd-item b{font-size:14px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .vd-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .vd-cta a{display:inline-flex;align-items:center;gap:10px;background:#C6A353;color:#002157 !important;opacity:1 !important;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border-radius:12px;text-decoration:none}
+    .vd-cta a:hover{background:#A98A42}
+    .vd-cta > span{color:#cbd5e1;font-size:14px}
+    @media (max-width:1023px){
+      .vd-grid{grid-template-columns:1fr}
+      .vd-list{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;padding:0 0 8px;scroll-snap-type:x mandatory}
+      .vd-item{flex:0 0 78%;max-width:300px;flex-direction:column;align-items:stretch;scroll-snap-align:start}
+      .vd-th{flex:none;width:100%}
+    }
+    @media (max-width:640px){.vd-cap{display:none}.vd-item{flex-basis:60%}.vd-item b{font-size:13px}.vd{padding:48px 0}.vd-wrap{padding:0 18px}.vd-play{width:64px;height:64px;font-size:22px}}
+    </style>
+    <section id="videos" class="vd scroll-mt-24" aria-labelledby="vdTitle">
+        <div class="vd-wrap">
+            <h2 class="vd-title" id="vdTitle" data-i18n="vd.title">Conoce algunos de los planes de seguro de salud disponibles</h2>
+            <div class="vd-grid">
+                <div class="vd-player" id="vdPlayer"></div>
+                <div class="vd-list" id="vdList" role="list"></div>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+        const V = [{"url": "https://www.youtube.com/watch?v=H09hrhNwAyY", "es": "Video 1", "en": "Video 1", "dur": ""}, {"url": "https://www.youtube.com/watch?v=cm_VVbETPwQ", "es": "Video 2", "en": "Video 2", "dur": ""}, {"url": "https://www.youtube.com/watch?v=kDNj9a5PVqs", "es": "Video 3", "en": "Video 3", "dur": ""}];
+        const lang = () => { try { return localStorage.getItem('eal_preferred_lang') === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; } };
+        const ytId = u => { if (!u) return ''; const m = u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ''); };
+        const thumb = id => id ? 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)' : '';
+        const player = document.getElementById('vdPlayer'), list = document.getElementById('vdList');
+        let cur = 0;
+        function cover(i) {
+            const v = V[i], id = ytId(v.url), L = lang();
+            player.innerHTML = '';
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'vd-cover'; b.setAttribute('aria-label', v[L]);
+            if (id) b.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg), ' + thumb(id);
+            else b.innerHTML = '<span class="vd-ph"><i class="fa-brands fa-youtube"></i></span>';
+            b.insertAdjacentHTML('beforeend', '<span class="vd-play"><i class="fa-solid fa-play"></i></span><span class="vd-cap"></span>');
+            b.querySelector('.vd-cap').textContent = v[L];
+            b.onclick = () => play(i);
+            player.appendChild(b);
+        }
+        function play(i) {
+            const id = ytId(V[i].url);
+            if (!id) { player.querySelector('.vd-cap').textContent = lang() === 'en' ? 'Sample video — add the YouTube link' : 'Video de ejemplo — falta el link de YouTube'; return; }
+            player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1' + (location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '') + '" referrerpolicy="strict-origin-when-cross-origin" title="' + V[i][lang()].replace(/"/g, '&quot;') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        }
+        function select(i, autoplay) {
+            cur = i;
+            [...list.children].forEach((el, k) => el.classList.toggle('on', k === i));
+            autoplay ? play(i) : cover(i);
+        }
+        function render() {
+            const L = lang();
+            list.innerHTML = '';
+            V.forEach((v, i) => {
+                const id = ytId(v.url);
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'vd-item' + (i === cur ? ' on' : ''); b.setAttribute('role', 'listitem');
+                b.innerHTML = '<span class="vd-th"><i class="fa-solid fa-play"></i>' + (v.dur ? '<small></small>' : '') + '</span><b></b>';
+                if (id) b.querySelector('.vd-th').style.backgroundImage = thumb(id);
+                if (v.dur) b.querySelector('small').textContent = v.dur;
+                b.querySelector('b').textContent = v[L];
+                b.onclick = () => select(i, true);
+                list.appendChild(b);
+            });
+            if (!player.querySelector('iframe')) cover(cur);
+        }
+        if (V.length < 2) { list.style.display = 'none'; document.querySelector('.vd-grid').classList.add('one'); document.getElementById('vdTitle').style.textAlign = 'center'; }
+        render();
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof window.applyLanguage === 'function') { const o = window.applyLanguage; window.applyLanguage = function (l) { const r = o.apply(this, arguments); render(); return r; }; }
+            render();
+        });
+    })();
+    </script>
+
     <!-- SECCIÓN DE BENEFICIOS CON ICONOS -->
     <section class="py-12 bg-white border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1282,7 +1386,7 @@ Hoy puedo decir que he encontrado esas cualidades en EAL. Su profesionalismo, co
         const i18n = {
             "es": {
                 "topbar.book": "RESERVAR REUNIÓN",
-                "nav.subtitle": "Corredor de Seguros", "rv.kick": "Lo que dicen nuestros clientes", "rv.t1": "Confianza que se", "rv.t2": "comprueba", "rv.count": "Más de 40 opiniones en Google", "rv.read": "Leer reseña completa", "rv.pause": "Pausar", "rv.leave": "Deja tu reseña", "rv.all": "Ver todas en Google", "rv.pub": "Publicada en Google", "rv.see": "Ver en Google", "seo.h1": "en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "plans.claimBtn": "¿Cómo presentar un reclamo o solicitar una preautorización?", "cs.review": "Déjanos tu reseña", "nav.home": "INICIO",
+                "nav.subtitle": "Corredor de Seguros", "vd.title": "Conoce algunos de los planes de seguro de salud disponibles", "rv.kick": "Lo que dicen nuestros clientes", "rv.t1": "Confianza que se", "rv.t2": "comprueba", "rv.count": "Más de 40 opiniones en Google", "rv.read": "Leer reseña completa", "rv.pause": "Pausar", "rv.leave": "Deja tu reseña", "rv.all": "Ver todas en Google", "rv.pub": "Publicada en Google", "rv.see": "Ver en Google", "seo.h1": "en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "plans.claimBtn": "¿Cómo presentar un reclamo o solicitar una preautorización?", "cs.review": "Déjanos tu reseña", "nav.home": "INICIO",
                 "nav.products": "PLANES",
                 "nav.about": "SOBRE NOSOTROS",
                 "nav.customerService": "Atención al cliente",
@@ -1367,7 +1471,7 @@ Hoy puedo decir que he encontrado esas cualidades en EAL. Su profesionalismo, co
             },
             "en": {
                 "topbar.book": "BOOK A MEETING",
-                "nav.subtitle": "Insurance Broker", "rv.kick": "What our clients say", "rv.t1": "Trust you can", "rv.t2": "verify", "rv.count": "Over 40 reviews on Google", "rv.read": "Read full review", "rv.pause": "Pause", "rv.leave": "Leave a review", "rv.all": "See all on Google", "rv.pub": "Posted on Google", "rv.see": "See on Google", "seo.h1": "in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "plans.claimBtn": "How to Submit a Claim or Request Preauthorization?", "cs.review": "Leave a Review", "nav.home": "HOME",
+                "nav.subtitle": "Insurance Broker", "vd.title": "Explore Some of the Available Health Insurance Plans", "rv.kick": "What our clients say", "rv.t1": "Trust you can", "rv.t2": "verify", "rv.count": "Over 40 reviews on Google", "rv.read": "Read full review", "rv.pause": "Pause", "rv.leave": "Leave a review", "rv.all": "See all on Google", "rv.pub": "Posted on Google", "rv.see": "See on Google", "seo.h1": "in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "plans.claimBtn": "How to Submit a Claim or Request Preauthorization?", "cs.review": "Leave a Review", "nav.home": "HOME",
                 "nav.products": "PLANS",
                 "nav.about": "ABOUT US",
                 "nav.customerService": "Customer Service",
