@@ -1111,7 +1111,7 @@ Hoy puedo decir que he encontrado esas cualidades en EAL. Su profesionalismo, co
     </section>
     <script>
     (function () {
-        const V = [{"url": "", "es": "Video 1 · ¿Cómo funciona un seguro de salud?", "en": "Video 1 · How does health insurance work?", "dur": "3:20"}, {"url": "", "es": "Video 2 · Seguro local vs. internacional", "en": "Video 2 · Local vs. international insurance", "dur": "4:05"}, {"url": "", "es": "Video 3 · Enfermedades preexistentes", "en": "Video 3 · Pre-existing conditions", "dur": "2:48"}, {"url": "", "es": "Video 4 · Cómo presentar un reclamo", "en": "Video 4 · How to file a claim", "dur": "3:55"}];
+        const V = [{"url": "https://www.youtube.com/watch?v=GwS_1z99jvc", "es": "Video 1", "en": "Video 1", "dur": ""}, {"url": "https://www.youtube.com/watch?v=H09hrhNwAyY", "es": "Video 2", "en": "Video 2", "dur": ""}, {"url": "https://www.youtube.com/watch?v=cm_VVbETPwQ", "es": "Video 3", "en": "Video 3", "dur": ""}, {"url": "https://www.youtube.com/watch?v=kDNj9a5PVqs", "es": "Video 4", "en": "Video 4", "dur": ""}];
         const lang = () => { try { return localStorage.getItem('eal_preferred_lang') === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; } };
         const ytId = u => { if (!u) return ''; const m = u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ''); };
         const thumb = id => id ? 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)' : '';
@@ -1132,7 +1132,7 @@ Hoy puedo decir que he encontrado esas cualidades en EAL. Su profesionalismo, co
         function play(i) {
             const id = ytId(V[i].url);
             if (!id) { player.querySelector('.vd-cap').textContent = lang() === 'en' ? 'Sample video — add the YouTube link' : 'Video de ejemplo — falta el link de YouTube'; return; }
-            player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + V[i][lang()].replace(/"/g, '&quot;') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+            player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1' + (location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '') + '" referrerpolicy="strict-origin-when-cross-origin" title="' + V[i][lang()].replace(/"/g, '&quot;') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
         }
         function select(i, autoplay) {
             cur = i;
