@@ -726,7 +726,7 @@
     </section>
     <script>
     (function () {
-        const V = [{"url": "https://www.youtube.com/watch?v=H09hrhNwAyY", "es": "Consultas con especialistas: copagos y beneficios", "en": "Specialist Consultations: Copays and Benefits", "dur": ""}, {"url": "https://www.youtube.com/watch?v=cm_VVbETPwQ", "es": "Elegibilidad y cobertura anual de hasta $2,000,000", "en": "Eligibility and Annual Coverage up to $2,000,000", "dur": ""}, {"url": "https://www.youtube.com/watch?v=kDNj9a5PVqs", "es": "Plan de salud internacional: cobertura de hasta $1,500,000", "en": "International Health Plan: Coverage up to $1,500,000", "dur": ""}];
+        const V = [{"url": "https://www.youtube.com/watch?v=kDNj9a5PVqs", "es": "Plan Internacional", "en": "International Plan", "dur": ""}, {"url": "https://www.youtube.com/watch?v=cm_VVbETPwQ", "es": "Plan Local – Hospitalización, Urgencias y Cáncer", "en": "Local Plan – Hospitalization, Emergencies & Cancer", "dur": ""}, {"url": "https://www.youtube.com/watch?v=H09hrhNwAyY", "es": "Plan Local – Hasta 3 Condiciones Preexistentes", "en": "Local Plan – Up to 3 Pre-existing Conditions", "dur": ""}];
         const lang = () => { try { return localStorage.getItem('eal_preferred_lang') === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; } };
         const ytId = u => { if (!u) return ''; const m = u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ''); };
         const thumb = id => id ? 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)' : '';
