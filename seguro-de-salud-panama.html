@@ -263,6 +263,8 @@
             .hero-zoom, .badge-pulse { animation: none; }
             .animate-fade-up, .animate-fade-left { animation: none; opacity: 1; }
         }
+        /* Menú compacto en pantallas medianas (1024-1279 px) */
+        @media (min-width:1024px) and (max-width:1279px){nav[class*="lg:flex"]{letter-spacing:.03em}nav[class*="lg:flex"]>a,nav[class*="lg:flex"]>div>a{padding-left:.5rem;padding-right:.5rem;white-space:nowrap}#topbar-book-text{display:none}}
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-eal-gold selection:text-white flex flex-col min-h-screen">
@@ -726,14 +728,15 @@
     </section>
     <script>
     (function () {
-        const V = [{"url": "https://www.youtube.com/watch?v=kDNj9a5PVqs", "es": "Plan Internacional", "en": "International Plan", "dur": ""}, {"url": "https://www.youtube.com/watch?v=cm_VVbETPwQ", "es": "Plan Local – Hospitalización, Urgencias y Cáncer", "en": "Local Plan – Hospitalization, Emergencies & Cancer", "dur": ""}, {"url": "https://www.youtube.com/watch?v=H09hrhNwAyY", "es": "Plan Local – Hasta 3 Condiciones Preexistentes", "en": "Local Plan – Up to 3 Pre-existing Conditions", "dur": ""}];
+        const V = [{"url_es": "https://www.youtube.com/watch?v=OVxwhQnpvQM", "url_en": "https://www.youtube.com/watch?v=is_TMZyrMZQ", "es": "Planes 1 y 2: Planes locales", "en": "Plans 1&2: Local Plans", "dur": ""}, {"url_es": "https://www.youtube.com/watch?v=OaIFQqRKvoY", "url_en": "https://www.youtube.com/watch?v=cm_VVbETPwQ", "es": "Plan 3: Hospitalización y urgencias", "en": "Plan 3: Hospitalization and ER", "dur": ""}, {"url_es": "https://www.youtube.com/watch?v=ZwvYAU5EVJw", "url_en": "https://www.youtube.com/watch?v=H09hrhNwAyY", "es": "Plan 4: Condición preexistente", "en": "Plan 4: Pre-existing Condition", "dur": ""}, {"url_es": "https://www.youtube.com/watch?v=0v5g1iy8tXs", "url_en": "https://www.youtube.com/watch?v=kDNj9a5PVqs", "es": "Plan 5: Internacional", "en": "Plan 5: International", "dur": ""}];
         const lang = () => { try { return localStorage.getItem('eal_preferred_lang') === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; } };
+        const vurl = v => v['url_' + lang()] || v.url_es || v.url || '';
         const ytId = u => { if (!u) return ''; const m = u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ''); };
         const thumb = id => id ? 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)' : '';
         const player = document.getElementById('vdPlayer'), list = document.getElementById('vdList');
         let cur = 0;
         function cover(i) {
-            const v = V[i], id = ytId(v.url), L = lang();
+            const v = V[i], id = ytId(vurl(v)), L = lang();
             player.innerHTML = '';
             const b = document.createElement('button');
             b.type = 'button'; b.className = 'vd-cover'; b.setAttribute('aria-label', v[L]);
@@ -745,7 +748,7 @@
             player.appendChild(b);
         }
         function play(i) {
-            const id = ytId(V[i].url);
+            const id = ytId(vurl(V[i]));
             if (!id) { player.querySelector('.vd-cap').textContent = lang() === 'en' ? 'Sample video — add the YouTube link' : 'Video de ejemplo — falta el link de YouTube'; return; }
             player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1' + (location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '') + '" referrerpolicy="strict-origin-when-cross-origin" title="' + V[i][lang()].replace(/"/g, '&quot;') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
         }
@@ -758,7 +761,7 @@
             const L = lang();
             list.innerHTML = '';
             V.forEach((v, i) => {
-                const id = ytId(v.url);
+                const id = ytId(vurl(v));
                 const b = document.createElement('button');
                 b.type = 'button'; b.className = 'vd-item' + (i === cur ? ' on' : ''); b.setAttribute('role', 'listitem');
                 b.innerHTML = '<span class="vd-th"><i class="fa-solid fa-play"></i>' + (v.dur ? '<small></small>' : '') + '</span><b></b>';
@@ -768,7 +771,7 @@
                 b.onclick = () => select(i, true);
                 list.appendChild(b);
             });
-            if (!player.querySelector('iframe')) cover(cur);
+            cover(cur);
         }
         if (V.length < 2) { list.style.display = 'none'; document.querySelector('.vd-grid').classList.add('one'); document.getElementById('vdTitle').style.textAlign = 'center'; }
         render();
