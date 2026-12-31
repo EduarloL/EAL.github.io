@@ -993,18 +993,37 @@
             ff(`p_med_des${n}`, '¿Desde cuándo?', 'Since when?', 'Ej.: desde 2020', 'e.g. since 2020'))}</div>`;
     }
 
+    /* ---------------- ANTECEDENTES FAMILIARES (PALIG y Worldwide) ---------------- */
+    const FHX = {
+        palig: ['¿Tiene usted historia familiar de diabetes, hipertensión, desórdenes del corazón, cáncer, enfermedad congénita o hereditaria o algún otro padecimiento no mencionado en esta solicitud?', 'Do you have a family history of diabetes, hypertension, heart disorders, cancer, congenital or hereditary disease, or any other condition not mentioned in this application?', 'Ej.: Diabetes', 'e.g. Diabetes', 'Desorden o padecimiento', 'Disorder or condition'],
+        worldwide: ['¿Alguno de sus padres, hermanos o hermanas ha tenido tuberculosis, diabetes, cáncer, presión arterial alta, enfermedad del corazón o riñón?', 'Have any of your parents, brothers or sisters had tuberculosis, diabetes, cancer, high blood pressure, heart or kidney disease?', 'Ej.: Presión arterial alta', 'e.g. High blood pressure', 'Enfermedad', 'Disease']
+    };
+    let fhxN = 0;
+    function fhxGroup() {
+        const n = fhxN++, F = FHX[insKey];
+        return `<div class="sf-fam" data-rep="fhx" style="padding:14px"><h3 style="margin-bottom:10px;font-size:14px"><i class="fa-solid fa-people-group"></i><span ${t2('Familiar', 'Family member')}>${T('Familiar', 'Family member')}</span></h3>${n ? `<button type="button" class="sf-x" data-rmrep aria-label="Quitar"><i class="fa-solid fa-xmark"></i></button>` : ''}${grid(
+            ff(`fhx_fam${n}`, 'Familiar', 'Family member', 'Ej.: Madre, padre, hermano(a)', 'e.g. Mother, father, sibling'),
+            ff(`fhx_des${n}`, F[4], F[5], F[2], F[3]))}</div>`;
+    }
+    function famHxQ() {
+        const F = FHX[insKey]; if (!F) return '';
+        return `<div class="mt-6">${fYN('fam_hx', F[0], F[1], { smallEs: 'En caso afirmativo, indica qué familiar y qué padecimiento.', smallEn: 'If yes, please state which family member and which condition.', custom: `<div data-reps>${fhxGroup()}</div><button type="button" class="sf-add" data-addfhx><i class="fa-solid fa-plus"></i> <span ${t2('Agregar otro familiar', 'Add another family member')}>Agregar otro familiar</span></button>` })}</div>`;
+    }
+
     /* ---------------- BENEFICIARIOS ---------------- */
     const BEN = {
         worldwide: { amount: '$10,000', fields: [['nombre', 'Nombre completo', 'Full name', 'Ej.: Juan Pérez', 'e.g. John Smith'], ['nac', 'Fecha de nacimiento', 'Date of birth', '', '', 'date'], ['doc', 'Documento de identidad', 'Identification document', 'Ej.: 8-123-4567', 'e.g. 8-123-4567'], ['nacion', 'Nacionalidad', 'Nationality', 'Ej.: Panameña', 'e.g. Panamanian'], ['ocup', 'Ocupación', 'Occupation', 'Ej.: Estudiante', 'e.g. Student'], ['par', 'Parentesco', 'Relationship', 'Ej.: Hijo(a), cónyuge', 'e.g. Son, spouse'], ['pct', 'Porcentaje asignado (%)', 'Allocation percentage (%)', 'Ej.: 100', 'e.g. 100', 'pct']] },
         palig: { amount: '$20,000', fields: [['nombre', 'Nombre completo', 'Full name', 'Ej.: Juan Pérez', 'e.g. John Smith'], ['par', 'Parentesco', 'Relationship', 'Ej.: Hijo(a), cónyuge', 'e.g. Son, spouse'], ['pct', 'Porcentaje asignado (%)', 'Allocation percentage (%)', 'Ej.: 100', 'e.g. 100', 'pct'], ['doc', 'Número de identificación', 'Identification number', 'Ej.: 8-123-4567', 'e.g. 8-123-4567']] }
     };
+    const ADM = [['nombre', 'Nombre completo', 'Full name', 'Ej.: María Pérez', 'e.g. Mary Smith'], ['par', 'Parentesco con el menor', 'Relationship to the minor', 'Ej.: Madre, tío(a)', 'e.g. Mother, uncle/aunt'], ['doc', 'Número de identificación', 'Identification number', 'Ej.: 8-123-4567', 'e.g. 8-123-4567'], ['ocup', 'Ocupación', 'Occupation', 'Ej.: Contadora', 'e.g. Accountant'], ['nac', 'Fecha de nacimiento', 'Date of birth', '', '', 'date'], ['nacion', 'Nacionalidad', 'Nationality', 'Ej.: Panameña', 'e.g. Panamanian']];
     let benN = 0;
     function benCard() {
         const B = BEN[insKey]; if (!B) return;
         const id = 'ben' + (benN++);
         const d = document.createElement('div');
         d.className = 'sf-fam'; d.dataset.ben = id;
-        d.innerHTML = `<h3><i class="fa-solid fa-user-shield"></i><span ${t2('Beneficiario', 'Beneficiary')}>${T('Beneficiario', 'Beneficiary')}</span> <span data-num></span></h3>${benN > 1 ? `<button type="button" class="sf-x" aria-label="Quitar"><i class="fa-solid fa-xmark"></i></button>` : ''}<div class="sf-grid">${B.fields.map(([k, es, en, pes, pen, t]) => `<div class="sf-f" data-f="${id}_${k}"><label class="l" for="f_${id}_${k}"><span ${t2(es, en)}>${T(es, en)}</span></label><input type="${t === 'date' ? 'date' : t === 'pct' ? 'number' : 'text'}" ${t === 'pct' ? 'min="1" max="100" inputmode="numeric"' : ''} id="f_${id}_${k}" class="sf-in" data-req="1" ${ph2(pes, pen)}><p class="sf-err" ${ERR}>${T('Este campo es obligatorio', 'This field is required')}</p></div>`).join('')}</div>`;
+        d.innerHTML = `<h3><i class="fa-solid fa-user-shield"></i><span ${t2('Beneficiario', 'Beneficiary')}>${T('Beneficiario', 'Beneficiary')}</span> <span data-num></span></h3>${benN > 1 ? `<button type="button" class="sf-x" aria-label="Quitar"><i class="fa-solid fa-xmark"></i></button>` : ''}<div class="sf-grid">${B.fields.map(([k, es, en, pes, pen, t]) => `<div class="sf-f" data-f="${id}_${k}"><label class="l" for="f_${id}_${k}"><span ${t2(es, en)}>${T(es, en)}</span></label><input type="${t === 'date' ? 'date' : t === 'pct' ? 'number' : 'text'}" ${t === 'pct' ? 'min="1" max="100" inputmode="numeric"' : ''} id="f_${id}_${k}" class="sf-in" data-req="1" ${ph2(pes, pen)}><p class="sf-err" ${ERR}>${T('Este campo es obligatorio', 'This field is required')}</p></div>`).join('')}</div><div class="mt-4">${fYN(id + '_menor', '¿El beneficiario es menor de edad?', 'Is the beneficiary a minor?', { smallEs: 'Si es menor de edad, se debe designar un administrador.', smallEn: 'If the beneficiary is a minor, an administrator must be appointed.', custom: `<p class="sf-group-t" style="margin-top:0" ${t2('Datos del administrador', 'Administrator details')}>Datos del administrador</p>${grid(...ADM.map(([k, es, en, pes, pen, t]) => ff(id + '_adm_' + k, es, en, pes, pen)))}` })}</div>`;
+        $$('[data-ph-es]', d).forEach(el => { if (el.id && /_adm_nac$/.test(el.id)) { el.type = 'date'; el.max = new Date().toISOString().slice(0, 10); el.removeAttribute('placeholder'); el.removeAttribute('data-ph-es'); } });
         $('#sfBen').appendChild(d);
         $$('[data-ph-es]', d).forEach(el => el.placeholder = T(el.dataset.phEs, el.dataset.phEn));
         const x = $('.sf-x', d); if (x) x.onclick = () => { d.remove(); numBen(); };
@@ -1092,7 +1111,7 @@
           <div class="mt-5">${fYN('tributa', '¿Tributa por sus ingresos en algún país?', 'Do you pay income taxes in any country?', { custom: `<div class="sf-grid">${fCountry('pais_trib', '¿En qué país tributa por sus ingresos?', 'In which country do you pay income taxes?', '')}</div>` })}</div>
           <div class="mt-5">${fYN('pep', '¿Es usted o algún familiar suyo una Persona Expuesta Políticamente (PEP)?', 'Are you or any of your family members a Politically Exposed Person (PEP)?', { smallEs: 'Una Persona Expuesta Políticamente (PEP) es aquella que desempeña o ha desempeñado una función pública prominente.', smallEn: 'A Politically Exposed Person (PEP) is an individual who is or has been entrusted with a prominent public function.', phEs: 'Indica quién es (usted o el parentesco) y qué cargo público ocupa u ocupó', phEn: 'State who it is (you or the relationship) and the public position held' })}</div>` },
         { id: 'familia', ic: 'fa-people-group', es: 'Historial familiar', en: 'Family history', subEs: 'Cuéntanos sobre la salud de tus padres y hermanos.', subEn: 'Tell us about the health of your parents and siblings.',
-          html: () => `<div id="sfFam"></div><button type="button" class="sf-add" id="sfAddSib"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar hermano(a)', 'Add sibling')}>Agregar hermano(a)</span></button>` },
+          html: () => `<div id="sfFam"></div><button type="button" class="sf-add" id="sfAddSib"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar hermano(a)', 'Add sibling')}>Agregar hermano(a)</span></button>${famHxQ()}` },
         { id: 'benef', ic: 'fa-user-shield', es: 'Beneficiarios', en: 'Beneficiaries', only: ['worldwide', 'palig'], cond: () => insKey === 'worldwide' || st.tiles.plan === 'healthtrust',
           html: () => BEN[insKey] ? `<div class="sf-note"><i class="fa-solid fa-circle-info"></i><span ${t2('Para el seguro de vida de ' + BEN[insKey].amount + '. Los porcentajes de todos los beneficiarios deben sumar 100%.', 'For the ' + BEN[insKey].amount + ' life insurance benefit. The percentages of all beneficiaries must add up to 100%.')}>Para el seguro de vida de ${BEN[insKey].amount}. Los porcentajes de todos los beneficiarios deben sumar 100%.</span></div><div id="sfBen"></div><button type="button" class="sf-add" id="sfAddBen"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar beneficiario', 'Add beneficiary')}>Agregar beneficiario</span></button><p class="sf-err" id="sfBenErr" style="margin-top:12px"></p>` : '' },
         { id: 'p_hab', ic: 'fa-heart-pulse', es: 'Salud y hábitos', en: 'Health & habits', only: 'palig', med: 1,
@@ -1201,6 +1220,8 @@
     form.addEventListener('click', e => {
         const add = e.target.closest('[data-addmed]');
         if (add) { const box = $('[data-reps]', add.closest('.sf-more')); box.insertAdjacentHTML('beforeend', medGroup()); const g = box.lastElementChild; $$('[data-ph-es]', g).forEach(el => el.placeholder = T(el.dataset.phEs, el.dataset.phEn)); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+        const addf = e.target.closest('[data-addfhx]');
+        if (addf) { const box = $('[data-reps]', addf.closest('.sf-more')); box.insertAdjacentHTML('beforeend', fhxGroup()); const g = box.lastElementChild; $$('[data-ph-es]', g).forEach(el => el.placeholder = T(el.dataset.phEs, el.dataset.phEn)); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         const rm = e.target.closest('[data-rmrep]');
         if (rm) rm.closest('[data-rep]').remove();
     });
@@ -1415,6 +1436,7 @@
             if (v === 'no') return [REL[d.dataset.rel], (E ? 'Alive: No · Age at death: ' : 'Vivo(a): No · Edad al fallecer: ') + val(id + '_edadf') + '\n' + (E ? 'Cause of death: ' : 'Causa de fallecimiento: ') + val(id + '_causa')];
             return [REL[d.dataset.rel], E ? 'Alive: Unknown (applicant doesn\u2019t know)' : 'Vivo(a): No sabe'];
         });
+        if (FHX[insKey] && $('[data-q="fam_hx"]')) fam.push([E ? 'Family medical history' : 'Antecedentes familiares', yn('fam_hx', lang) + (st.yn.fam_hx === 'si' ? '\n' + $$('[data-rep="fhx"]').map(g => { const [a, b] = $$('input', g).map(x => x.value.trim()); return a + ': ' + b; }).join('\n') : '')]);
         /* respuestas médicas: se leen de las tarjetas visibles de cada paso médico */
         const optText = sel => { const o = sel.options[sel.selectedIndex]; return o ? (o.dataset[lang] || o.text) : ''; };
         const fieldLine = box => $$('.sf-f', box).filter(f => shown(f)).map(f => { const c = $('input, textarea, select', f); if (!c) return ''; const v = c.tagName === 'SELECT' ? optText(c) : c.value.trim(); const lb = $('label span', f); return (lb ? lb.dataset[lang] + ': ' : '') + v; }).filter(Boolean).join(' · ');
@@ -1441,7 +1463,7 @@
             plan = [['Plan', po ? po[1] : ''], [E ? 'Deductible' : 'Deducible', P.ded[st.tiles.plan] === null ? (E ? 'Not applicable' : 'No aplica') : (st.tiles.deducible ? money(st.tiles.deducible) : '')]];
         } else if (insKey === 'worldwide') plan = [['Plan', E ? 'Worldwide Medical single plan (assigned automatically)' : 'Plan único de Worldwide Medical (asignado automáticamente)']];
         const stepOn = id => active(STEPS.findIndex(x => x.id === id));
-        const ben = stepOn('benef') && BEN[insKey] ? $$('[data-ben]').map((d, i) => [(E ? 'Beneficiary ' : 'Beneficiario ') + (i + 1), BEN[insKey].fields.map(([k, es, en, , , t]) => { const v = val(d.dataset.ben + '_' + k); return (E ? en : es) + ': ' + (t === 'date' ? fmtD(v) : t === 'pct' ? v + '%' : v); }).join('\n')]) : [];
+        const ben = stepOn('benef') && BEN[insKey] ? $$('[data-ben]').map((d, i) => [(E ? 'Beneficiary ' : 'Beneficiario ') + (i + 1), BEN[insKey].fields.map(([k, es, en, , , t]) => { const v = val(d.dataset.ben + '_' + k); return (E ? en : es) + ': ' + (t === 'date' ? fmtD(v) : t === 'pct' ? v + '%' : v); }).join('\n') + '\n' + (E ? 'Minor: ' : 'Menor de edad: ') + yn(d.dataset.ben + '_menor', lang) + (st.yn[d.dataset.ben + '_menor'] === 'si' ? '\n' + (E ? 'ADMINISTRATOR' : 'ADMINISTRADOR') + '\n' + ADM.map(([k, es, en, , , t]) => { const v = val(d.dataset.ben + '_adm_' + k); return (E ? en : es) + ': ' + (t === 'date' ? fmtD(v) : v); }).join('\n') : '')]) : [];
         return { plan, per, con, prof, fam, ben, med, det };
     }
 
@@ -1649,6 +1671,7 @@
         setV('estatura', '1.65'); $('[data-unit="peso"] button[data-v="lb"]').click(); setV('peso', '140');
         ans('otros_seguros', 'si'); setV('otros_seguros_det', 'Seguro de salud colectivo de mi empresa con ASSA, desde 2022');
         ans('rechazo', 'no'); tile('ingreso', 'c'); ans('tributa', 'si'); setV('pais_trib', 'PA'); ans('pep', 'no');
+        ans('fam_hx', 'no');
         const fams = $$('[data-fam]');
         while (fams.length < 3) { famCard('hermano', true); fams.push($$('[data-fam]').pop()); }
         const pick = (d, v) => $(`.sf-yn button[data-v="${v}"]`, d).click();
@@ -1682,6 +1705,8 @@
         if ($('[data-ben]')) {
             const b0 = $('[data-ben]').dataset.ben, vals = { nombre: 'Juan Carlos Pérez', nac: '2012-05-03', doc: '8-987-6543', nacion: 'Panameña', ocup: 'Estudiante', par: 'Hijo', pct: '100' };
             Object.entries(vals).forEach(([k, v]) => setV(b0 + '_' + k, v));
+            ans(b0 + '_menor', 'si');
+            Object.entries({ nombre: 'María José Pérez González', par: 'Madre', doc: '8-123-4567', ocup: 'Contadora', nac: '1985-04-12', nacion: 'Panameña' }).forEach(([k, v]) => setV(b0 + '_adm_' + k, v));
         }
         $$('.sf-f.bad, .sf-q.bad, .sf-chk.bad').forEach(e => e.classList.remove('bad'));
         maxReached = STEPS.length - 1;
