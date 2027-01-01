@@ -1183,7 +1183,7 @@
     function setYN(q, v) {
         const k = q.dataset.q;
         st.yn[k] = v;
-        $$('.sf-yn button', q).forEach(b => b.classList.toggle('sel', b.dataset.v === v));
+        $$(':scope > .sf-qt .sf-yn button', q).forEach(b => b.classList.toggle('sel', b.dataset.v === v));
         const open = v === q.dataset.trigger;
         q.classList.toggle('yes', open);
         q.classList.remove('bad');
