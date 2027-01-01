@@ -705,6 +705,10 @@
     @media(max-width:640px){.sf-yn button{flex:1}}
     .sf-more{display:none;margin-top:14px;animation:sfIn .35s}
     .sf-more.on{display:block}
+    .sf-fhx{display:grid;gap:10px}
+    .sf-fhx .sf-q{margin:0;background:#fff}
+    .sf-fhx .sf-q:not(.bad) .sf-err{display:none}
+    .sf-q.bad .sf-fhx .sf-q:not(.bad){border-color:#e2e8f0}
     .sf-more .sf-in{background:#fff}
     .sf-group-t{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gh);margin:26px 0 12px}
     .sf-fam{border:2px solid #eef2f7;border-radius:20px;padding:18px;background:#fff;position:relative}
@@ -845,7 +849,7 @@
         let more = '';
         if (o.custom) more = o.custom;
         else if (o.phEs) more = `<textarea class="sf-in" name="${k}_det" id="f_${k}_det" ${ph2(o.phEs, o.phEn)}></textarea><p class="sf-err" ${t2('Cuéntanos un poco más', 'Please tell us a bit more')}></p>`;
-        return `<div class="sf-q" data-q="${k}" data-trigger="${trig}" ${o.when ? `data-when="${o.when}"` : ''}><div class="sf-qt"><p><span ${t2(es, en)}>${esc(es)}</span>${o.smallEs ? `<small ${t2(o.smallEs, o.smallEn)}>${esc(o.smallEs)}</small>` : ''}</p><div class="sf-yn"><button type="button" data-v="si" ${t2('Sí', 'Yes')}>Sí</button><button type="button" data-v="no" ${t2('No', 'No')}>No</button></div></div>${more ? `<div class="sf-more">${more}</div>` : ''}<p class="sf-err" data-yn-err ${t2('Responde Sí o No', 'Please answer Yes or No')}></p></div>`;
+        return `<div class="sf-q" data-q="${k}" data-trigger="${trig}" ${o.when ? `data-when="${o.when}"` : ''}><div class="sf-qt"><p><span ${t2(es, en)}>${esc(es)}</span>${o.smallEs ? `<small ${t2(o.smallEs, o.smallEn)}>${esc(o.smallEs)}</small>` : ''}</p><div class="sf-yn"><button type="button" data-v="si" ${t2('Sí', 'Yes')}>Sí</button><button type="button" data-v="no" ${t2('No', 'No')}>No</button>${o.nose ? `<button type="button" data-v="nose" ${t2('No sé', 'I don\'t know')}>No sé</button>` : ''}</div></div>${more ? `<div class="sf-more">${more}</div>` : ''}<p class="sf-err" data-yn-err ${t2('Responde Sí o No', 'Please answer Yes or No')}></p></div>`;
     }
 
     /* ---------- datos de las preguntas (Excel de Eduardo) ---------- */
@@ -998,16 +1002,10 @@
         palig: ['¿Tiene usted historia familiar de diabetes, hipertensión, desórdenes del corazón, cáncer, enfermedad congénita o hereditaria o algún otro padecimiento no mencionado en esta solicitud?', 'Do you have a family history of diabetes, hypertension, heart disorders, cancer, congenital or hereditary disease, or any other condition not mentioned in this application?', 'Ej.: Diabetes', 'e.g. Diabetes', 'Desorden o padecimiento', 'Disorder or condition'],
         worldwide: ['¿Alguno de sus padres, hermanos o hermanas ha tenido tuberculosis, diabetes, cáncer, presión arterial alta, enfermedad del corazón o riñón?', 'Have any of your parents, brothers or sisters had tuberculosis, diabetes, cancer, high blood pressure, heart or kidney disease?', 'Ej.: Presión arterial alta', 'e.g. High blood pressure', 'Enfermedad', 'Disease']
     };
-    let fhxN = 0;
-    function fhxGroup() {
-        const n = fhxN++, F = FHX[insKey];
-        return `<div class="sf-fam" data-rep="fhx" style="padding:14px"><h3 style="margin-bottom:10px;font-size:14px"><i class="fa-solid fa-people-group"></i><span ${t2('Familiar', 'Family member')}>${T('Familiar', 'Family member')}</span></h3>${n ? `<button type="button" class="sf-x" data-rmrep aria-label="Quitar"><i class="fa-solid fa-xmark"></i></button>` : ''}${grid(
-            ff(`fhx_fam${n}`, 'Familiar', 'Family member', 'Ej.: Madre, padre, hermano(a)', 'e.g. Mother, father, sibling'),
-            ff(`fhx_des${n}`, F[4], F[5], F[2], F[3]))}</div>`;
-    }
     function famHxQ() {
         const F = FHX[insKey]; if (!F) return '';
-        return `<div class="mt-6">${fYN('fam_hx', F[0], F[1], { smallEs: 'En caso afirmativo, indica qué familiar y qué padecimiento.', smallEn: 'If yes, please state which family member and which condition.', custom: `<div data-reps>${fhxGroup()}</div><button type="button" class="sf-add" data-addfhx><i class="fa-solid fa-plus"></i> <span ${t2('Agregar otro familiar', 'Add another family member')}>Agregar otro familiar</span></button>` })}</div>`;
+        const par = (k, es, en) => fYN(k, es, en, { nose: true, phEs: 'Describe el padecimiento. Ej.: Diabetes tipo 2, en tratamiento', phEn: 'Describe the condition. e.g. Type 2 diabetes, under treatment' });
+        return fYN('fam_hx', F[0], F[1], { smallEs: 'En caso afirmativo, responde por tu madre y tu padre.', smallEn: 'If yes, please answer for your mother and your father.', custom: `<div class="sf-fhx">${par('fhx_madre', 'Madre', 'Mother')}${par('fhx_padre', 'Padre', 'Father')}</div>` });
     }
 
     /* ---------------- BENEFICIARIOS ---------------- */
@@ -1111,7 +1109,7 @@
           <div class="mt-5">${fYN('tributa', '¿Tributa por sus ingresos en algún país?', 'Do you pay income taxes in any country?', { custom: `<div class="sf-grid">${fCountry('pais_trib', '¿En qué país tributa por sus ingresos?', 'In which country do you pay income taxes?', '')}</div>` })}</div>
           <div class="mt-5">${fYN('pep', '¿Es usted o algún familiar suyo una Persona Expuesta Políticamente (PEP)?', 'Are you or any of your family members a Politically Exposed Person (PEP)?', { smallEs: 'Una Persona Expuesta Políticamente (PEP) es aquella que desempeña o ha desempeñado una función pública prominente.', smallEn: 'A Politically Exposed Person (PEP) is an individual who is or has been entrusted with a prominent public function.', phEs: 'Indica quién es (usted o el parentesco) y qué cargo público ocupa u ocupó', phEn: 'State who it is (you or the relationship) and the public position held' })}</div>` },
         { id: 'familia', ic: 'fa-people-group', es: 'Historial familiar', en: 'Family history', subEs: 'Cuéntanos sobre la salud de tus padres y hermanos.', subEn: 'Tell us about the health of your parents and siblings.',
-          html: () => `<div id="sfFam"></div><button type="button" class="sf-add" id="sfAddSib"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar hermano(a)', 'Add sibling')}>Agregar hermano(a)</span></button>${famHxQ()}` },
+          html: () => FHX[insKey] ? famHxQ() : `<div id="sfFam"></div><button type="button" class="sf-add" id="sfAddSib"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar hermano(a)', 'Add sibling')}>Agregar hermano(a)</span></button>` },
         { id: 'benef', ic: 'fa-user-shield', es: 'Beneficiarios', en: 'Beneficiaries', only: ['worldwide', 'palig'], cond: () => insKey === 'worldwide' || st.tiles.plan === 'healthtrust',
           html: () => BEN[insKey] ? `<div class="sf-note"><i class="fa-solid fa-circle-info"></i><span ${t2('Para el seguro de vida de ' + BEN[insKey].amount + '. Los porcentajes de todos los beneficiarios deben sumar 100%.', 'For the ' + BEN[insKey].amount + ' life insurance benefit. The percentages of all beneficiaries must add up to 100%.')}>Para el seguro de vida de ${BEN[insKey].amount}. Los porcentajes de todos los beneficiarios deben sumar 100%.</span></div><div id="sfBen"></div><button type="button" class="sf-add" id="sfAddBen"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar beneficiario', 'Add beneficiary')}>Agregar beneficiario</span></button><p class="sf-err" id="sfBenErr" style="margin-top:12px"></p>` : '' },
         { id: 'p_hab', ic: 'fa-heart-pulse', es: 'Salud y hábitos', en: 'Health & habits', only: 'palig', med: 1,
@@ -1220,8 +1218,6 @@
     form.addEventListener('click', e => {
         const add = e.target.closest('[data-addmed]');
         if (add) { const box = $('[data-reps]', add.closest('.sf-more')); box.insertAdjacentHTML('beforeend', medGroup()); const g = box.lastElementChild; $$('[data-ph-es]', g).forEach(el => el.placeholder = T(el.dataset.phEs, el.dataset.phEn)); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-        const addf = e.target.closest('[data-addfhx]');
-        if (addf) { const box = $('[data-reps]', addf.closest('.sf-more')); box.insertAdjacentHTML('beforeend', fhxGroup()); const g = box.lastElementChild; $$('[data-ph-es]', g).forEach(el => el.placeholder = T(el.dataset.phEs, el.dataset.phEn)); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         const rm = e.target.closest('[data-rmrep]');
         if (rm) rm.closest('[data-rep]').remove();
     });
@@ -1264,8 +1260,8 @@
         $('select', d).addEventListener('change', e => { $('[data-amp]', d).style.display = e.target.value === 'malo' ? '' : 'none'; e.target.closest('.sf-f').classList.remove('bad'); });
         return d;
     }
-    famCard('madre'); famCard('padre');
-    $('#sfAddSib').onclick = () => { const c = famCard('hermano', true); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    if ($('#sfFam')) { famCard('madre'); famCard('padre');
+    $('#sfAddSib').onclick = () => { const c = famCard('hermano', true); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; }
 
     /* ---------- detalle de antecedentes ---------- */
     let detN = 0;
@@ -1331,12 +1327,12 @@
             if (q.dataset.plain) { if (!$('#f_h_parto').value && !$('#f_h_parto_na').checked) bad(q); return; }
             const k = q.dataset.q;
             if (!st.yn[k]) { const e = $('[data-yn-err]', q); if (e) e.textContent = T('Responde Sí o No', 'Please answer Yes or No'); return bad(q); }
-            if (st.yn[k] === q.dataset.trigger) {
+            if (st.yn[k] === q.dataset.trigger && k !== 'fam_hx') {
                 const more = $('.sf-more', q);
                 if (more) {
                     const fields = $$('textarea, input, select', more).filter(x => visible(x));
                     const empty = fields.filter(x => !String(x.value || '').trim());
-                    if (empty.length) { const e = $('[data-yn-err]', q); if (e) e.textContent = k === 'tributa' ? '' : T('Cuéntanos un poco más en el cuadro', 'Please tell us a bit more in the box'); bad(q); }
+                    if (empty.length) { const e = $('[data-yn-err]', q); if (e) e.textContent = (k === 'tributa' || k === 'fam_hx') ? '' : T('Cuéntanos un poco más en el cuadro', 'Please tell us a bit more in the box'); bad(q); }
                 }
             }
         });
@@ -1405,7 +1401,7 @@
         const uh = st.units.estatura === 'pies' ? (lang === 'en' ? 'feet' : 'pies') : 'm';
         return { h: h ? `${h}${/['"’”]/.test(h) ? '' : ' ' + uh}${hm ? ` (${hm})` : ''}` : '', w: w ? `${w} ${st.units.peso}${wk ? ` (${wk})` : ''}` : '' };
     }
-    const yn = (k, lang) => st.yn[k] === 'si' ? (lang === 'en' ? 'Yes' : 'Sí') : st.yn[k] === 'no' ? 'No' : '';
+    const yn = (k, lang) => st.yn[k] === 'si' ? (lang === 'en' ? 'Yes' : 'Sí') : st.yn[k] === 'no' ? 'No' : st.yn[k] === 'nose' ? (lang === 'en' ? 'I don\'t know' : 'No sé') : '';
     function collect(lang = 'es') {
         const O = lang === 'en' ? OPT_EN : OPT, E = lang === 'en';
         const m = measures(lang);
@@ -1436,7 +1432,7 @@
             if (v === 'no') return [REL[d.dataset.rel], (E ? 'Alive: No · Age at death: ' : 'Vivo(a): No · Edad al fallecer: ') + val(id + '_edadf') + '\n' + (E ? 'Cause of death: ' : 'Causa de fallecimiento: ') + val(id + '_causa')];
             return [REL[d.dataset.rel], E ? 'Alive: Unknown (applicant doesn\u2019t know)' : 'Vivo(a): No sabe'];
         });
-        if (FHX[insKey] && $('[data-q="fam_hx"]')) fam.push([E ? 'Family medical history' : 'Antecedentes familiares', yn('fam_hx', lang) + (st.yn.fam_hx === 'si' ? '\n' + $$('[data-rep="fhx"]').map(g => { const [a, b] = $$('input', g).map(x => x.value.trim()); return a + ': ' + b; }).join('\n') : '')]);
+        if (FHX[insKey] && $('[data-q="fam_hx"]')) fam.push([E ? 'Family medical history' : 'Antecedentes familiares', yn('fam_hx', lang) + (st.yn.fam_hx === 'si' ? [['fhx_madre', 'Madre', 'Mother'], ['fhx_padre', 'Padre', 'Father']].map(([k, es, en]) => '\n' + (E ? en : es) + ': ' + yn(k, lang) + (st.yn[k] === 'si' && val(k + '_det') ? ' \u2014 ' + val(k + '_det') : '')).join('') : '')]);
         /* respuestas médicas: se leen de las tarjetas visibles de cada paso médico */
         const optText = sel => { const o = sel.options[sel.selectedIndex]; return o ? (o.dataset[lang] || o.text) : ''; };
         const fieldLine = box => $$('.sf-f', box).filter(f => shown(f)).map(f => { const c = $('input, textarea, select', f); if (!c) return ''; const v = c.tagName === 'SELECT' ? optText(c) : c.value.trim(); const lb = $('label span', f); return (lb ? lb.dataset[lang] + ': ' : '') + v; }).filter(Boolean).join(' · ');
@@ -1671,13 +1667,15 @@
         setV('estatura', '1.65'); $('[data-unit="peso"] button[data-v="lb"]').click(); setV('peso', '140');
         ans('otros_seguros', 'si'); setV('otros_seguros_det', 'Seguro de salud colectivo de mi empresa con ASSA, desde 2022');
         ans('rechazo', 'no'); tile('ingreso', 'c'); ans('tributa', 'si'); setV('pais_trib', 'PA'); ans('pep', 'no');
-        ans('fam_hx', 'no');
-        const fams = $$('[data-fam]');
-        while (fams.length < 3) { famCard('hermano', true); fams.push($$('[data-fam]').pop()); }
-        const pick = (d, v) => $(`.sf-yn button[data-v="${v}"]`, d).click();
-        pick(fams[0], 'si'); $('[data-alive] input', fams[0]).value = '64'; sel($('select', fams[0]), 'malo'); $('[data-amp] textarea', fams[0]).value = 'Hipertensión controlada con medicamento';
-        pick(fams[1], 'no'); $('[data-dead] input[type=number]', fams[1]).value = '70'; $('[data-dead] input[type=text]', fams[1]).value = 'Infarto';
-        pick(fams[2], 'si'); $('[data-alive] input', fams[2]).value = '35'; sel($('select', fams[2]), 'bueno');
+        if (FHX[insKey]) { ans('fam_hx', 'si'); ans('fhx_madre', 'si'); setV('fhx_madre_det', 'Hipertensión controlada con medicamento'); ans('fhx_padre', 'nose'); }
+        else {
+            const fams = $$('[data-fam]');
+            while (fams.length < 3) { famCard('hermano', true); fams.push($$('[data-fam]').pop()); }
+            const pick = (d, v) => $(`.sf-yn button[data-v="${v}"]`, d).click();
+            pick(fams[0], 'si'); $('[data-alive] input', fams[0]).value = '64'; sel($('select', fams[0]), 'malo'); $('[data-amp] textarea', fams[0]).value = 'Hipertensión controlada con medicamento';
+            pick(fams[1], 'no'); $('[data-dead] input[type=number]', fams[1]).value = '70'; $('[data-dead] input[type=text]', fams[1]).value = 'Infarto';
+            pick(fams[2], 'si'); $('[data-alive] input', fams[2]).value = '35'; sel($('select', fams[2]), 'bueno');
+        }
         ['h_buena', 'h_peso', 'h_accidente', 'h_transf', 'h_deporte', 'h_alcohol', 'h_embarazo'].forEach(k => ans(k, k === 'h_buena' ? 'si' : 'no'));
         ans('h_chequeo', 'si'); setV('h_chequeo_det', 'Chequeo anual en 2025, resultados normales');
         ans('h_deporte', 'si'); setV('h_deporte_det', 'Natación 2 veces por semana, a nivel recreativo');
